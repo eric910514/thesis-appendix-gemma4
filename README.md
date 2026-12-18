@@ -7,7 +7,8 @@
 - 偏離紀錄：`DEVIATIONS.md`
 - 環境紀錄：`env/environment.md`
 - 實驗材料：`materials/`
-- 程式：`src/`（撰寫中）
+- 白話說明：`docs/實驗說明書.md`
+- 程式：`src/`
 - 呼叫紀錄（JSON Lines）：`logs/`
 
 重跑步驟會在程式完成後補上。
