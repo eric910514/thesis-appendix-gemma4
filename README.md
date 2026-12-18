@@ -12,3 +12,11 @@
 - 呼叫紀錄（JSON Lines）：`logs/`
 
 重跑步驟會在程式完成後補上。
+
+## 人工複核填表
+
+```bash
+python3 src/review_server.py
+```
+
+開啟 http://127.0.0.1:8765 。點選即寫回 `results/` 的三份複核表；不讀取、不提供解碼表。判定標準見 `docs/實驗說明書.md` §11。

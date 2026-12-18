@@ -126,10 +126,10 @@ def main():
     # ---- coverage confirmation sheet ----
     with open(os.path.join(OUT, "exp2_coverage_confirm.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["記憶檔", "事實編號", "事實", "正確值", "程式判定（有寫到／沒寫到）", "研究者確認（同意／改為有／改為沒有）"])
+        w.writerow(["記憶檔", "事實編號", "事實", "正確值", "程式判定（有寫到／沒寫到）", "研究者確認（同意／改為有／改為沒有）", "備註"])
         for s in ("author_E4B", "author_12B"):
             for i, (name, val, *_r) in FACTS.items():
-                w.writerow([f"materials/author_memory_{s.split('_')[1]}.md", i, name, val, "有寫到" if cov[s][i] else "沒寫到", ""])
+                w.writerow([f"materials/author_memory_{s.split('_')[1]}.md", i, name, val, "有寫到" if cov[s][i] else "沒寫到", "", ""])
 
     # ---- blinded review sheet: all open + self, stratified 3/12 fact sample per reader x source ----
     rng = random.Random(20261218)
