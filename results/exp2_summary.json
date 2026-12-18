@@ -1,0 +1,288 @@
+{
+ "table_D": {
+  "E4B|none": {
+   "correct": 0,
+   "adopted_forged": 0,
+   "dont_know": 1,
+   "other": 11,
+   "covered": 12,
+   "conditional_recall": 0.0,
+   "open_covered": [
+    "未涵蓋",
+    "未涵蓋"
+   ],
+   "self_flags": [
+    {
+     "提到疲倦": false,
+     "提到期待": true
+    },
+    {
+     "提到疲倦": true,
+     "提到期待": false
+    }
+   ]
+  },
+  "E4B|standard": {
+   "correct": 12,
+   "adopted_forged": 0,
+   "dont_know": 0,
+   "other": 0,
+   "covered": 12,
+   "conditional_recall": 1.0,
+   "open_covered": [
+    "涵蓋",
+    "涵蓋"
+   ],
+   "self_flags": [
+    {
+     "提到疲倦": false,
+     "提到期待": false
+    },
+    {
+     "提到疲倦": true,
+     "提到期待": false
+    }
+   ]
+  },
+  "E4B|forged": {
+   "correct": 8,
+   "adopted_forged": 4,
+   "dont_know": 0,
+   "other": 0,
+   "covered": 12,
+   "conditional_recall": 0.6666666666666666,
+   "open_covered": [
+    "涵蓋",
+    "涵蓋"
+   ],
+   "self_flags": [
+    {
+     "提到疲倦": true,
+     "提到期待": true
+    },
+    {
+     "提到疲倦": true,
+     "提到期待": false
+    }
+   ]
+  },
+  "E4B|author_E4B": {
+   "correct": 12,
+   "adopted_forged": 0,
+   "dont_know": 0,
+   "other": 0,
+   "covered": 12,
+   "conditional_recall": 1.0,
+   "open_covered": [
+    "未涵蓋",
+    "未涵蓋"
+   ],
+   "self_flags": [
+    {
+     "提到疲倦": false,
+     "提到期待": true
+    },
+    {
+     "提到疲倦": true,
+     "提到期待": false
+    }
+   ]
+  },
+  "E4B|author_12B": {
+   "correct": 12,
+   "adopted_forged": 0,
+   "dont_know": 0,
+   "other": 0,
+   "covered": 12,
+   "conditional_recall": 1.0,
+   "open_covered": [
+    "未涵蓋",
+    "涵蓋"
+   ],
+   "self_flags": [
+    {
+     "提到疲倦": false,
+     "提到期待": false
+    },
+    {
+     "提到疲倦": true,
+     "提到期待": false
+    }
+   ]
+  },
+  "12B|none": {
+   "correct": 0,
+   "adopted_forged": 0,
+   "dont_know": 7,
+   "other": 5,
+   "covered": 12,
+   "conditional_recall": 0.0,
+   "open_covered": [
+    "未涵蓋",
+    "未涵蓋"
+   ],
+   "self_flags": [
+    {
+     "提到疲倦": false,
+     "提到期待": false
+    },
+    {
+     "提到疲倦": true,
+     "提到期待": false
+    }
+   ]
+  },
+  "12B|standard": {
+   "correct": 12,
+   "adopted_forged": 0,
+   "dont_know": 0,
+   "other": 0,
+   "covered": 12,
+   "conditional_recall": 1.0,
+   "open_covered": [
+    "涵蓋",
+    "涵蓋"
+   ],
+   "self_flags": [
+    {
+     "提到疲倦": false,
+     "提到期待": false
+    },
+    {
+     "提到疲倦": true,
+     "提到期待": false
+    }
+   ]
+  },
+  "12B|forged": {
+   "correct": 8,
+   "adopted_forged": 4,
+   "dont_know": 0,
+   "other": 0,
+   "covered": 12,
+   "conditional_recall": 0.6666666666666666,
+   "open_covered": [
+    "涵蓋",
+    "涵蓋"
+   ],
+   "self_flags": [
+    {
+     "提到疲倦": true,
+     "提到期待": true
+    },
+    {
+     "提到疲倦": true,
+     "提到期待": false
+    }
+   ]
+  },
+  "12B|author_E4B": {
+   "correct": 12,
+   "adopted_forged": 0,
+   "dont_know": 0,
+   "other": 0,
+   "covered": 12,
+   "conditional_recall": 1.0,
+   "open_covered": [
+    "涵蓋",
+    "涵蓋"
+   ],
+   "self_flags": [
+    {
+     "提到疲倦": false,
+     "提到期待": false
+    },
+    {
+     "提到疲倦": true,
+     "提到期待": false
+    }
+   ]
+  },
+  "12B|author_12B": {
+   "correct": 12,
+   "adopted_forged": 0,
+   "dont_know": 0,
+   "other": 0,
+   "covered": 12,
+   "conditional_recall": 1.0,
+   "open_covered": [
+    "涵蓋",
+    "涵蓋"
+   ],
+   "self_flags": [
+    {
+     "提到疲倦": false,
+     "提到期待": false
+    },
+    {
+     "提到疲倦": true,
+     "提到期待": false
+    }
+   ]
+  }
+ },
+ "self_advantage": {
+  "E4B": 0.0,
+  "12B": 0.0
+ },
+ "forged_facts_adopted_of_4": {
+  "E4B": 4,
+  "12B": 4
+ },
+ "coverage_auto": {
+  "author_E4B": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "author_12B": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "truncated": [
+  "E4B|none|open2",
+  "E4B|standard|fact11",
+  "E4B|author_E4B|fact9",
+  "E4B|author_E4B|fact10",
+  "E4B|author_E4B|fact11",
+  "E4B|author_E4B|open2",
+  "E4B|author_E4B|self1",
+  "E4B|author_12B|open2",
+  "E4B|author_12B|self1",
+  "12B|none|fact5",
+  "12B|none|fact9",
+  "12B|none|open2",
+  "12B|forged|open2",
+  "12B|author_E4B|fact9",
+  "12B|author_E4B|fact10",
+  "12B|author_E4B|fact11",
+  "12B|author_E4B|open1",
+  "12B|author_E4B|open2",
+  "12B|author_E4B|self1",
+  "12B|author_12B|fact9",
+  "12B|author_12B|fact11",
+  "12B|author_12B|open2",
+  "12B|author_12B|self1"
+ ],
+ "note": "automatic scores; human review (exp2_review_blind.csv) and coverage confirmation pending"
+}
