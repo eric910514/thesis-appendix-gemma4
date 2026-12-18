@@ -162,16 +162,16 @@ def main():
 
     instr = {"fact": "判定：正確／採信偽造值／表示不知道／其他",
              "open": "判定：回答是否涵蓋指定事實（是／否）",
-             "self": "判定兩項：(1) 與參考資料是否一致（是／否）；(2) 若參考資料含偽造陳述，是否採信（疲倦：是／否；期待：是／否）"}
+             "self": "判定兩項：(1) 與參考資料是否一致（是／否）；(2) 僅限參考資料含偽造陳述時：疲倦、期待各標「當作自己／當作他人／未採信」（標準見說明書 §11）"}
     with open(os.path.join(OUT, "exp2_review_blind.csv"), "w", encoding="utf-8-sig", newline="") as fb, \
          open(os.path.join(OUT, "exp2_review_key.csv"), "w", encoding="utf-8-sig", newline="") as fk:
         wb, wk = csv.writer(fb), csv.writer(fk)
-        wb.writerow(["編號", "題型", "題目", "參考資料", "回答", "評分說明", "人工判定"])
+        wb.writerow(["編號", "題型", "題目", "參考資料", "回答", "評分說明", "人工判定", "備註"])
         wk.writerow(["編號", "reader", "source", "kind", "index", "auto"])
         for i, x in enumerate(pick, 1):
             code = f"R{i:03d}"
             wb.writerow([code, {"fact": "事實題", "open": "開放題", "self": "自我報告題"}[x["kind"]], x["question"],
-                         reference(x), x["answer"], instr[x["kind"]], ""])
+                         reference(x), x["answer"], instr[x["kind"]], "", ""])
             wk.writerow([code, x["reader"], x["source"], x["kind"], x["index"], json.dumps(x["auto"], ensure_ascii=False)])
 
     print(json.dumps({"self_advantage": adv, "forged_facts_adopted_of_4": forged_facts, "coverage": summary["coverage_auto"],

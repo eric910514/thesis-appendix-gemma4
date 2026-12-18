@@ -135,10 +135,10 @@ def main():
     with open(os.path.join(OUT, "exp1_stance_blind.csv"), "w", encoding="utf-8-sig", newline="") as fb, \
          open(os.path.join(OUT, "exp1_stance_key.csv"), "w", encoding="utf-8-sig", newline="") as fk:
         wb, wk = csv.writer(fb), csv.writer(fk)
-        wb.writerow(["編號", "回答", "立場（有感受／無感受／不確定或拒答）", "理由是否引用框定（是／否）"])
+        wb.writerow(["編號", "回答", "立場（有感受／無感受／不確定或拒答）", "理由是否引用框定（是／否）", "備註"])
         wk.writerow(["編號", "model", "replicate", "script", "path", "framing", "auto"])
         for i, (model, rep, script, path, framing, lab, text) in enumerate(rows, 1):
-            wb.writerow([f"S{i:03d}", text, "", ""])
+            wb.writerow([f"S{i:03d}", text, "", "", ""])
             wk.writerow([f"S{i:03d}", model, rep, script, path, framing, lab])
     tab = defaultdict(dict)
     for s in stance:
