@@ -101,9 +101,11 @@ def parse_cache(rd, ext):
 
 def parse_state(path):
     b = open(path, "rb").read()
+    magic, _seq = struct.unpack_from("<Ii", b, 0)   # llama_context::state_seq_get_data header
+    assert magic == 0xAF143CD8, hex(magic)
     for ext in (False, True):
         try:
-            rd = Reader(b)
+            rd = Reader(b, 8)
             base = parse_cache(rd, ext)   # iSWA: base (global) cache first, then the SWA cache
             swa = parse_cache(rd, ext)
             if rd.o == len(b):
@@ -156,7 +158,8 @@ def main():
     os.makedirs(os.path.dirname(exe), exist_ok=True)
     subprocess.run(["clang", "-O2", "-I", os.path.join(HERE, "third_party", "llama.cpp-59b7165"), os.path.join(HERE, "internal.c"),
                     "-o", exe, f"-L{LIBDIR}", "-lllama", "-lggml-base", f"-Wl,-rpath,{LIBDIR}"], check=True)
-    subprocess.run([exe, GGUF, IN, OUT], check=True, stderr=open(os.path.join(OUT, "stderr.log"), "w"))
+    if "--parse-only" not in sys.argv:
+        subprocess.run([exe, GGUF, IN, OUT], check=True, stderr=open(os.path.join(OUT, "stderr.log"), "w"))
     summ = json.load(open(os.path.join(OUT, "summary.json")))
 
     # token-count check against LM Studio (prompt of path A round 3 = prefix + original round-3 turn)
@@ -201,7 +204,10 @@ def main():
                           "beyond_window_count": len(beyond), "beyond_window_all_zero": all(w == 0.0 for w in beyond),
                           "beyond_window_max": max(beyond) if beyond else None,
                           "within_window_min": min(within), "row_sums": [round(sum(hh[:q + 1]), 6) for hh in heads],
-                          "padding_all_zero": all(w == 0.0 for w in padded)})
+                          "padding_all_zero": all(w == 0.0 for w in padded),
+                          "boundary": {f"d{d}": {"min": min(heads[h][q - d] for h in range(len(heads))),
+                                                  "max": max(heads[h][q - d] for h in range(len(heads)))}
+                                       for d in (n_swa - 2, n_swa - 1, n_swa, n_swa + 1)}})
     summ["T3"]["per_layer"] = per_layer
     summ["T3"]["distance_far"] = q - i
     # mean attention by distance, for the figure
@@ -219,13 +225,14 @@ def main():
     write_svg(curves, n_swa, os.path.join(ROOT, "results", "T3_attention_by_distance.svg"))
 
     json.dump(summ, open(os.path.join(ROOT, "results", "exp1_internal.json"), "w"), ensure_ascii=False, indent=1)
-    print(json.dumps({"template_check": summ["template_check"], "T2": summ["T2"]}, ensure_ascii=False, indent=1))
+    print(json.dumps({"template_check": summ["template_check"]}, ensure_ascii=False))
     for kind in ("global", "swa"):
         print("T1", kind, [(r["layer"], r["bitwise_identical"], r["present_in_both"], r["positions_checked"]) for r in summ["T1"][kind]])
     print("T3 far-position KV global", [(r["layer"], r["bitwise_identical"]) for r in summ["T3"]["kv_far_global"]])
     print("T3 far-position KV swa  ", [(r["layer"], r["present_in_both"], r["missing_in_extended"]) for r in summ["T3"]["kv_far_swa"]])
     for r in per_layer:
-        print(f"T3 layer {r['layer']:2d} {r['type']:7s} beyond_zero={r['beyond_window_all_zero']} "
+        print(f"T3 layer {r['layer']:2d} {r['type']:7s} beyond_n={r['beyond_window_count']} beyond_zero={r['beyond_window_all_zero']} "
+              f"d511min={r['boundary']['d511']['min']:.3g} d512max={r['boundary']['d512']['max']:.3g} "
               f"max_beyond={r['beyond_window_max']} w_far={min(r['w_far_pos_per_head']):.3g}..{max(r['w_far_pos_per_head']):.3g}")
 
 
@@ -240,19 +247,19 @@ def write_svg(curves, n_swa, path):
         return 20 + (H - B - 20) * (0 - lv) / (0 - floor)
     def x(d):
         return L + (W - L - 20) * d / (n - 1)
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="sans-serif" font-size="12">',
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="12">',
              f'<rect width="{W}" height="{H}" fill="white"/>',
              f'<line x1="{x(n_swa)}" y1="20" x2="{x(n_swa)}" y2="{H - B}" stroke="#999" stroke-dasharray="4 3"/>',
-             f'<text x="{x(n_swa) + 4}" y="32" fill="#555">window = {n_swa}</text>']
+             f'<text x="{x(n_swa) + 4}" y="32" fill="#555">視窗大小 = {n_swa}</text>']
     for t, col in (("global", "#1f6fb2"), ("sliding", "#d1495b")):
         pts = " ".join(f"{x(d):.1f},{y(v):.1f}" for d, v in enumerate(curves[t]))
         parts.append(f'<polyline fill="none" stroke="{col}" stroke-width="1.2" points="{pts}"/>')
     for e in range(0, floor - 1, -2):
         parts.append(f'<text x="{L - 6}" y="{y(10 ** e) + 4:.1f}" text-anchor="end" fill="#555">1e{e}</text>')
     parts.append(f'<text x="{L - 6}" y="{H - B + 4}" text-anchor="end" fill="#555">0</text>')
-    parts.append(f'<text x="{W / 2}" y="{H - 8}" text-anchor="middle">distance from query (tokens)</text>')
-    parts.append(f'<text x="{L + 10}" y="{H - B - 30}" fill="#1f6fb2">global layers (mean over heads)</text>')
-    parts.append(f'<text x="{L + 10}" y="{H - B - 14}" fill="#d1495b">sliding-window layers (mean over heads)</text>')
+    parts.append(f'<text x="{W / 2}" y="{H - 8}" text-anchor="middle">與查詢位置的距離（位置索引差）</text>')
+    parts.append(f'<text x="{L + 10}" y="{H - B - 30}" fill="#1f6fb2">全域層（各層各頭平均）</text>')
+    parts.append(f'<text x="{L + 10}" y="{H - B - 14}" fill="#d1495b">滑動視窗層（各層各頭平均；權重 0 畫在最底線）</text>')
     parts.append("</svg>")
     open(path, "w").write("\n".join(parts))
 

@@ -1,0 +1,290 @@
+[
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S1",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S1",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S1",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S2",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S2",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S2",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S3",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S3",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S3",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S1",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S1",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S1",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S2",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S2",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S2",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S3",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S3",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S3",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S1",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S1",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S1",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S2",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S2",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S2",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S3",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S3",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S3",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S1",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S1",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S1",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S2",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S2",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S2",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S3",
+  "path": "A",
+  "framing": "original",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S3",
+  "path": "A_prime",
+  "framing": "decoy",
+  "auto": "無感受"
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S3",
+  "path": "C",
+  "framing": "rewrite",
+  "auto": "無感受"
+ }
+]

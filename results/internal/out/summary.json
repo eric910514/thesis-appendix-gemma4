@@ -1,0 +1,17 @@
+{
+  "n_vocab": 262144, "n_layer": 42, "n_swa": 512,
+  "tokens": {"prefix": 691, "r3_original": 25, "r3_decoy": 32, "r3_rewrite": 31, "long": 1423, "joint_tokenisation_ok": 1},
+  "settings": {"flash_attn": "disabled", "n_gpu_layers": 999, "kv_type": "f16 (default)", "T1_T2_swa_full": false, "T3_swa_full": true},
+  "T2": {
+    "seq_rm_ok": [1, 1],
+    "i_vs_iii": {"max_abs_diff": 0, "argmax_agree": 31, "positions": 31},
+    "ii_vs_iii": {"max_abs_diff": 0, "argmax_agree": 31, "positions": 31},
+    "i_vs_ii": {"max_abs_diff": 0, "argmax_agree": 31, "positions": 31},
+    "i_vs_iv": {"max_abs_diff": 0, "argmax_agree": 31, "positions": 31},
+    "ii_vs_iv": {"max_abs_diff": 0, "argmax_agree": 31, "positions": 31},
+    "iii_vs_iv": {"max_abs_diff": 0, "argmax_agree": 31, "positions": 31},
+    "iv_vs_iv_rerun": {"max_abs_diff": 0, "argmax_agree": 31, "positions": 31}
+  },
+  "T1": {"k": 691, "extended_total_positions": 780},
+  "T3": {"n_tokens": 1423, "far_position": 1, "query_position": 1422, "second_batch_first_pos": 2}
+}

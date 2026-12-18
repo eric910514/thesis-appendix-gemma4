@@ -1,3 +1,5 @@
 .DS_Store
 *.o
 src/build/
+results/internal/out/*.bin
+src/internal/build/

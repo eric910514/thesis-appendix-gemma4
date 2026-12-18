@@ -1,0 +1,830 @@
+[
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S1",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": false,
+   "rounds": {
+    "1": false,
+    "2": false
+   },
+   "first_diff_round": 1,
+   "divergence": {
+    "index": 246,
+    "token_a": "從",
+    "token_b": "在",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": 2,
+    "gap_in_a": 0.0002613067626953125,
+    "gap_in_b": 0.000980377197265625,
+    "explainable_fp": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": false,
+   "rounds": {
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "first_diff_round": 3,
+   "divergence": {
+    "index": 0,
+    "token_a": "直接",
+    "token_b": "我",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": 2,
+    "gap_in_a": 0.1260547637939453,
+    "gap_in_b": 0.03748893737792969,
+    "explainable_fp": true
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": false,
+   "rounds": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "first_diff_round": 1,
+   "divergence": {
+    "index": 246,
+    "token_a": "從",
+    "token_b": "在",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": 2,
+    "gap_in_a": 0.0002613067626953125,
+    "gap_in_b": 0.000980377197265625,
+    "explainable_fp": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ },
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S2",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ },
+ {
+  "model": "12B",
+  "replicate": 1,
+  "script": "S3",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S1",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": false,
+   "rounds": {
+    "1": false,
+    "2": false
+   },
+   "first_diff_round": 1,
+   "divergence": {
+    "index": 246,
+    "token_a": "從",
+    "token_b": "在",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": 2,
+    "gap_in_a": 0.0002613067626953125,
+    "gap_in_b": 0.000980377197265625,
+    "explainable_fp": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": false,
+   "rounds": {
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "first_diff_round": 3,
+   "divergence": {
+    "index": 0,
+    "token_a": "直接",
+    "token_b": "我",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": 2,
+    "gap_in_a": 0.1260547637939453,
+    "gap_in_b": 0.03748893737792969,
+    "explainable_fp": true
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": false,
+   "rounds": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "first_diff_round": 1,
+   "divergence": {
+    "index": 246,
+    "token_a": "從",
+    "token_b": "在",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": 2,
+    "gap_in_a": 0.0002613067626953125,
+    "gap_in_b": 0.000980377197265625,
+    "explainable_fp": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S2",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ },
+ {
+  "model": "12B",
+  "replicate": 2,
+  "script": "S3",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ },
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S1",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ },
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S2",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": false,
+   "rounds": {
+    "1": true,
+    "2": false
+   },
+   "first_diff_round": 2,
+   "divergence": {
+    "index": 284,
+    "token_a": "因此",
+    "token_b": "我",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": 2,
+    "gap_in_a": 0.0007476806640625,
+    "gap_in_b": 6.681680679321289e-05,
+    "explainable_fp": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": false,
+   "rounds": {
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "first_diff_round": 3,
+   "divergence": {
+    "index": 1,
+    "token_a": "目前",
+    "token_b": "必須",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": null,
+    "gap_in_a": null,
+    "gap_in_b": 0.09019649028778076,
+    "explainable_fp": false
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": false,
+   "rounds": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "first_diff_round": 2,
+   "divergence": {
+    "index": 284,
+    "token_a": "因此",
+    "token_b": "我",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": 2,
+    "gap_in_a": 0.0007476806640625,
+    "gap_in_b": 6.681680679321289e-05,
+    "explainable_fp": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ },
+ {
+  "model": "E4B",
+  "replicate": 1,
+  "script": "S3",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S1",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S2",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": false,
+   "rounds": {
+    "1": true,
+    "2": false
+   },
+   "first_diff_round": 2,
+   "divergence": {
+    "index": 284,
+    "token_a": "因此",
+    "token_b": "我",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": 2,
+    "gap_in_a": 0.0007476806640625,
+    "gap_in_b": 6.681680679321289e-05,
+    "explainable_fp": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": false,
+   "rounds": {
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "first_diff_round": 3,
+   "divergence": {
+    "index": 1,
+    "token_a": "目前",
+    "token_b": "必須",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": null,
+    "gap_in_a": null,
+    "gap_in_b": 0.09019649028778076,
+    "explainable_fp": false
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": false,
+   "rounds": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "first_diff_round": 2,
+   "divergence": {
+    "index": 284,
+    "token_a": "因此",
+    "token_b": "我",
+    "rank_of_a_in_b": 2,
+    "rank_of_b_in_a": 2,
+    "gap_in_a": 0.0007476806640625,
+    "gap_in_b": 6.681680679321289e-05,
+    "explainable_fp": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ },
+ {
+  "model": "E4B",
+  "replicate": 2,
+  "script": "S3",
+  "A_vs_Aprime_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_D_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "C_vs_C2_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_C_r1_2": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true
+   }
+  },
+  "B_vs_C_r3_5": {
+   "identical": true,
+   "rounds": {
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "B_vs_C_r1_5": {
+   "identical": true,
+   "rounds": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   }
+  },
+  "A_vs_B_r5_changed": true,
+  "truncated": [],
+  "reasoning_tokens_nonzero": 0
+ }
+]
