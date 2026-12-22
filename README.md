@@ -11,12 +11,9 @@
 - 程式：`src/`
 - 呼叫紀錄（JSON Lines）：`logs/`
 
-重跑步驟會在程式完成後補上。
+- 封閉題規則：`PREREG_補充_封閉題.md`（看過部分結果後訂定，取代人工複核）
+- 結果：`RESULTS.md`；自由回答原文：`results/open_answers.md`
 
-## 人工複核填表
+重跑步驟見 `docs/實驗說明書.md` §10。
 
-```bash
-python3 src/review_server.py
-```
-
-開啟 http://127.0.0.1:8765 。點選即寫回 `results/` 的三份複核表；不讀取、不提供解碼表。判定標準見 `docs/實驗說明書.md` §11。
+`src/review_server.py` 與 `results/` 中的 `*_blind.csv`、`*_key.csv`、`exp2_coverage_confirm.csv` 屬於已取消的人工複核，保留備查，不用於結論。

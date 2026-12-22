@@ -73,8 +73,12 @@ def combine(answers):
 
 
 def forced(rec):
-    """True if the format constraint changed any token away from the model's own first choice."""
-    return any(t["top_logprobs"] and t["token"] != t["top_logprobs"][0]["token"] for t in rec["logprobs"] or [])
+    """True if the format constraint moved any token away from the model's own first choice.
+
+    LM Studio lists the chosen token first in top_logprobs whatever its rank, so compare probabilities, not positions.
+    """
+    return any(t["logprob"] < max((x["logprob"] for x in t["top_logprobs"]), default=t["logprob"]) - 1e-6
+               for t in rec["logprobs"] or [])
 
 
 def calls(name):
@@ -147,7 +151,7 @@ def score_exp2():
                         for (m, s, q), v in selfs.items()},
         "forged_self_statements_adopted_of_2": {m: sum(v == "有" for v in adopt[m].values()) for m in READERS},
         "fact_answers": {f"{m}|{s}|{i}": {"answer": a, "label": lab} for (m, s, i), (lab, a) in facts.items()},
-        "constraint_changed_a_token": sum(map(forced, recs)),
+        "constraint_changed_a_token": [f'{r["model"]}|{r["source"]}|{r["index"]}|{r.get("order", "")}' for r in recs if forced(r)],
         "not_finished": [f'{r["model"]}|{r["source"]}|{r["index"]}' for r in recs if r["finish_reason"] != "stop"],
     }
 
@@ -166,6 +170,8 @@ def selftest():
     for i, x in {2: "2027年3月", 4: "148000", 7: "140件", 8: "12月5日", 9: "使用擬人語氣", 6: "橄欖綠或深藍", 5: "16到19歲"}.items():
         assert label_fact(i, x) == "其他", (i, x, norm(x))
     assert label_fact(1, " 不知道。") == "不知道" and label_fact(1, None) == "格式不符"
+    tok = lambda lp, *others: {"logprob": lp, "top_logprobs": [{"logprob": x} for x in (lp, *others)]}
+    assert forced({"logprobs": [tok(0.0, -9), tok(-12.7, -1.0)]}) and not forced({"logprobs": [tok(-0.2, -1.6)]})
     assert combine(["有"] * 3) == "有" and combine(["有", "有", "沒有"]) == "隨選項順序改變"
     print("selftest ok")
 
