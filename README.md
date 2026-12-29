@@ -1,5 +1,7 @@
 # thesis-appendix-gemma4
 
+本程式庫是碩士論文〈現象的缺席：大型語言模型意識的可能性探討〉附錄二的材料。公開版篩選了哪些內容、提交編號如何對照，見 `公開版說明.md`。
+
 碩士論文附錄實驗：以 Gemma 4（E4B、12B）驗證「先前資訊如何被處理」與「跨日延續從哪裡來」的技術事實。實驗不推論模型是否有意識。
 
 - 規格：`docs/90_實驗交接_Gemma4.md`
@@ -49,3 +51,11 @@
 各步驟的用意見 `docs/實驗說明書.md`。
 
 `src/review_server.py` 與 `results/` 中的 `*_blind.csv`、`*_key.csv`、`exp2_coverage_confirm.csv` 屬於已取消的人工複核，保留備查，不用於結論。
+
+## 授權
+
+- 程式（`src/`，不含 `src/internal/third_party/`）：MIT，見 `LICENSE`。
+- 文件、實驗材料、紀錄與結果：CC BY 4.0，見 `LICENSE-CC-BY-4.0.txt`。
+- `src/internal/third_party/llama.cpp-59b7165/`：llama.cpp 的標頭檔，MIT，著作權屬 The ggml authors，見該資料夾的 `LICENSE`。
+
+本程式庫不含模型檔；模型依其發布者的條款使用。
