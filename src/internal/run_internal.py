@@ -237,32 +237,60 @@ def main():
 
 
 def write_svg(curves, n_swa, path):
-    """Log-scale mean attention weight vs distance; zeros drawn on the bottom line."""
+    """Log-scale mean attention weight vs distance. Exact zeros have no place on a log axis,
+    so they are drawn on a separate line below an axis break."""
     import math
-    W, H, L, B = 760, 360, 60, 40
+    W, H = 760, 420
+    L, R, T, BOT, ZERO = 84, 20, 52, 324, 350      # plot area; ZERO = y of the "weight is 0" line
+    FLOOR = -6
     n = len(curves["global"])
-    floor = -12
-    def y(v):
-        lv = math.log10(v) if v > 0 else floor
-        return 20 + (H - B - 20) * (0 - lv) / (0 - floor)
+    nonzero = [v for c in curves.values() for v in c if v > 0]
+    assert min(nonzero) >= 10 ** FLOOR and max(nonzero) <= 1, "axis range does not cover the data"
+
     def x(d):
-        return L + (W - L - 20) * d / (n - 1)
+        return L + (W - L - R) * d / (n - 1)
+
+    def y(v):
+        return T + (BOT - T) * math.log10(v) / FLOOR if v > 0 else ZERO
+
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="12">',
-             f'<rect width="{W}" height="{H}" fill="white"/>',
-             f'<line x1="{x(n_swa)}" y1="20" x2="{x(n_swa)}" y2="{H - B}" stroke="#999" stroke-dasharray="4 3"/>',
-             f'<text x="{x(n_swa) + 4}" y="32" fill="#555">視窗大小 = {n_swa}</text>']
+             f'<rect width="{W}" height="{H}" fill="white"/>']
+    for e in range(0, FLOOR - 1, -1):
+        yy = y(10 ** e)
+        parts.append(f'<line x1="{L}" y1="{yy:.1f}" x2="{W - R}" y2="{yy:.1f}" stroke="#eee"/>')
+        parts.append(f'<text x="{L - 8}" y="{yy + 4:.1f}" text-anchor="end" fill="#555">{f"{10 ** e:.{-e}f}"}</text>')
+    parts.append(f'<text x="{L - 8}" y="{ZERO + 4}" text-anchor="end" fill="#555">0</text>')
+    # left axis with a break between the log part and the zero line, and the bottom axis
+    axis_y = ZERO + 10
+    parts.append(f'<path d="M{L},{T} V{BOT + 6} M{L - 5},{BOT + 11} L{L + 5},{BOT + 6} M{L - 5},{BOT + 16} L{L + 5},{BOT + 11} M{L},{BOT + 14} V{axis_y} H{W - R}" fill="none" stroke="#555"/>')
+    for d in range(0, n, 256):
+        parts.append(f'<line x1="{x(d):.1f}" y1="{axis_y}" x2="{x(d):.1f}" y2="{axis_y + 5}" stroke="#555"/>')
+        parts.append(f'<text x="{x(d):.1f}" y="{axis_y + 18}" text-anchor="middle" fill="#555">{d}</text>')
+    parts.append(f'<line x1="{x(n_swa):.1f}" y1="{T}" x2="{x(n_swa):.1f}" y2="{axis_y}" stroke="#777" stroke-dasharray="4 3"/>')
+    parts.append(f'<text x="{x(n_swa) + 5:.1f}" y="{T + 13}" fill="#555">視窗大小 = {n_swa}</text>')
     for t, col in (("global", "#1f6fb2"), ("sliding", "#d1495b")):
-        pts = " ".join(f"{x(d):.1f},{y(v):.1f}" for d, v in enumerate(curves[t]))
-        parts.append(f'<polyline fill="none" stroke="{col}" stroke-width="1.2" points="{pts}"/>')
-    for e in range(0, floor - 1, -2):
-        parts.append(f'<text x="{L - 6}" y="{y(10 ** e) + 4:.1f}" text-anchor="end" fill="#555">1e{e}</text>')
-    parts.append(f'<text x="{L - 6}" y="{H - B + 4}" text-anchor="end" fill="#555">0</text>')
-    parts.append(f'<text x="{W / 2}" y="{H - 8}" text-anchor="middle">與查詢位置的距離（位置索引差）</text>')
-    parts.append(f'<text x="{L + 10}" y="{H - B - 30}" fill="#1f6fb2">全域層（各層各頭平均）</text>')
-    parts.append(f'<text x="{L + 10}" y="{H - B - 14}" fill="#d1495b">滑動視窗層（各層各頭平均；權重 0 畫在最底線）</text>')
+        # one polyline per run of non-zero / zero weights: no line is drawn across the axis break
+        start = 0
+        for d in range(1, n + 1):
+            if d == n or (curves[t][d] > 0) != (curves[t][start] > 0):
+                pts = " ".join(f"{x(k):.2f},{y(curves[t][k]):.2f}" for k in range(start, d))
+                parts.append(f'<polyline fill="none" stroke="{col}" stroke-width="1.2" points="{pts}"/>')
+                start = d
+    for lx, col, label in ((L, "#1f6fb2", "全域層"), (L + 90, "#d1495b", "滑動視窗層（距離 ≥ 512 的權重恰為 0）")):
+        parts.append(f'<line x1="{lx}" y1="26" x2="{lx + 22}" y2="26" stroke="{col}" stroke-width="2.5"/>')
+        parts.append(f'<text x="{lx + 28}" y="30" fill="#333">{label}</text>')
+    parts.append(f'<text x="{(L + W - R) / 2}" y="{H - 14}" text-anchor="middle" fill="#333">與查詢位置的距離（位置索引差）</text>')
+    parts.append(f'<text transform="translate(22 {(T + BOT) / 2}) rotate(-90)" text-anchor="middle" fill="#333">平均注意力權重（各層各頭平均，對數刻度）</text>')
     parts.append("</svg>")
-    open(path, "w").write("\n".join(parts))
+    open(path, "w", encoding="utf-8").write("\n".join(parts))
+
+
+def redraw_figure():
+    """Redraw the T3 figure from the stored curves; no model run, no other result file is touched."""
+    curves = json.load(open(os.path.join(OUT, "t3_mean_attention_by_distance.json")))
+    n_swa = json.load(open(os.path.join(OUT, "summary.json")))["n_swa"]
+    write_svg(curves, n_swa, os.path.join(ROOT, "results", "T3_attention_by_distance.svg"))
 
 
 if __name__ == "__main__":
-    main()
+    redraw_figure() if "--figure-only" in sys.argv else main()
